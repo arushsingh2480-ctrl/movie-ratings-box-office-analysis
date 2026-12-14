@@ -1,6 +1,14 @@
 # Movie Ratings and Box-Office Analysis
 Arush Pratap Singh • ABES Engineering College • B.Tech CSE • Project 22
 
+## College submission files
+
+- [Final Power BI report](Movie_Analysis_Final.pbix) — four pages covering genre earnings, audience ratings, the top ten movies and release years. The Genre earnings page includes a genre slicer. The Release years chart groups by decade and release year.
+- [Recorded Power BI demonstration](Movie_Project_Demo.mov) — approximately 70 seconds with audio.
+- [Project report](Project_Report.pdf) — problem statement, KPI definitions, entity relationship diagram, cleaning decisions, results and insights.
+- [Oracle verification screenshot](Oracle_Genre_Verification.png) and [manual calculation workbook](Verification.xlsx) — Documentary, Foreign and Western.
+- [Full source package](Movie_Ratings_Box_Office_Project.zip) — extract the Movie_Project folder to reproduce the Python and SQL work.
+
 ## Start here
 Download and extract **Movie_Ratings_Box_Office_Project.zip** for the full source tree, input data, generated outputs and build scripts. Run the reproduction commands from its Movie_Project folder.
 
@@ -56,7 +64,7 @@ Open **outputs/Verification.xlsx** and start on **Checks**. COUNT and SUM refere
 From the oracle/ folder of a fresh UTF-8 schema, open SQLcl or SQL*Plus and run `@run.sql`. The script creates the tables, inserts the supplied cleaned data, commits, builds two views and selects the results. The loader is designed for a fresh schema; its primary keys reject duplicate loads. Expected counts: 4,795 films, 4,734 rated, 3,375 reported grosses, 3,228 eligible financial pairs. The Oracle FreeSQL run confirmed 4,795 films, 12,172 genre memberships, Avatar in first place, and summary results for Documentary, Foreign and Western. SQLite reconciliation exercises the exported inserts and analysis logic.
 
 ## Power BI
-The powerbi/ folder contains Cinema.pbip, Cinema.Report and Cinema.SemanticModel. Keep those three together and open Cinema.pbip in a current Windows Power BI Desktop with project support. Refresh the embedded import model. It contains the movie, genre-membership and overall top-ten tables; no external path is needed. The first page offers genre and year slicers, film count, mean rating, genre gross and a decade/year trend. Use the chart’s drill control on a decade. The second page is the fixed overall top ten. To produce a binary submission, use Desktop’s Save As and select PBIX. The project JSON and embedded table payloads were checked. Desktop rendering, refresh and PBIX export still need verification in Windows.
+Open Movie_Analysis_Final.pbix in Power BI Desktop. The source archive also contains an earlier Power BI project. The submitted recording demonstrates the final report.
 
 ## Data provenance
 - Dataset description: https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata
@@ -66,5 +74,3 @@ The powerbi/ folder contains Cinema.pbip, Cinema.Report and Cinema.SemanticModel
 - TMDB supplies the data. This project is independent of TMDB. Scores and grosses can differ from current listings.
 - Power BI project specification: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
 
-## Repository
-A portable Git repository is supplied as **Movie_Project.bundle** beside this folder. To obtain the repository with its project commit, run `git clone Movie_Project.bundle movie-analysis` from the directory containing the bundle. No GitHub remote is configured.
